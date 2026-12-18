@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lotus.local/schemas/evidence-item-v1.schema.json",
+  "title": "Lotus Evidence Item v1",
+  "type": "object",
+  "required": [
+    "id",
+    "company_number",
+    "source",
+    "source_ref",
+    "event_type",
+    "signal_type",
+    "event_date",
+    "observed_at",
+    "summary",
+    "strength_hint",
+    "supports_theses",
+    "arc_position",
+    "confidence",
+    "metadata",
+    "extractor_version"
+  ],
+  "properties": {
+    "id": {"type": "string", "pattern": "^ev_[0-9a-f]{8}$"},
+    "company_number": {"type": "string", "minLength": 2},
+    "company_name": {"type": ["string", "null"]},
+    "source": {"type": "string"},
+    "source_ref": {"type": "string"},
+    "source_url": {"type": ["string", "null"]},
+    "event_type": {"type": "string"},
+    "signal_type": {"type": "string"},
+    "event_date": {"type": "string"},
+    "observed_at": {"type": "string"},
+    "summary": {"type": "string"},
+    "strength_hint": {"enum": ["low", "medium", "high"]},
+    "supports_theses": {"type": "array", "items": {"type": "string"}},
+    "arc_position": {
+      "enum": ["clean_inflection", "pattern_continuation", "late_in_arc", "unknown"]
+    },
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "metadata": {"type": "object"},
+    "extractor_version": {"type": "string"}
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lotus.local/schemas/evidence-pack-v1.schema.json",
+  "title": "Lotus Evidence Pack v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "pack_id",
+    "company_number",
+    "evidence_items",
+    "substance_gate",
+    "stage_1",
+    "ch_profile_snapshot",
+    "officers_snapshot",
+    "filing_pattern",
+    "arc_summary",
+    "qualified_at",
+    "qualified_reason"
+  ],
+  "properties": {
+    "schema_version": {"const": "evidence_pack_v1"},
+    "pack_id": {"type": "string", "pattern": "^pack_.+_[0-9]{8}$"},
+    "company_number": {"type": "string"},
+    "company_name": {"type": ["string", "null"]},
+    "evidence_items": {"type": "array", "items": {"type": "object"}},
+    "substance_gate": {
+      "type": "object",
+      "required": ["passed", "signals_present", "signals_missing"],
+      "properties": {
+        "passed": {"type": "boolean"},
+        "signals_present": {"type": "array", "items": {"type": "string"}},
+        "signals_missing": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "stage_1": {
+      "type": "object",
+      "required": ["outcome", "reason"],
+      "properties": {
+        "outcome": {"enum": ["qualify_stage_2"]},
+        "reason": {"type": "string"}
+      }
+    },
+    "ch_profile_snapshot": {"type": "object"},
+    "officers_snapshot": {"type": "array", "items": {"type": "object"}},
+    "filing_pattern": {"type": "object"},
+    "arc_summary": {
+      "type": "object",
+      "required": ["clean_inflection", "pattern_continuation", "late_in_arc", "unknown"]
+    },
+    "qualified_at": {"type": "string"},
+    "qualified_reason": {"type": "string"}
+  },
+  "additionalProperties": true
+}
