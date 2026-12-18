@@ -26,6 +26,8 @@ pip install -r requirements.txt
 python verify_offline.py
 ```
 
+**Verification:** 89 tests passed on 18 December 2026 in a fresh Python 3.13 environment installed using the included requirements. The test runner blocks ordinary Python socket connections.
+
 This is a **selected engineering source release**, not the complete deployed system. The original source includes ingestion and operational orchestration that is not reproduced here. Two additional historical suites depend on research fixtures excluded from this export. The source is not a turnkey commercial product.
 
 Original project: May–August 2026; source revision 1055acd8d66ede640c9033a83018935d4e98f8ce. Exported 18 December 2026. Source paths retained; address-shaped examples redacted and portable test instructions added. Research data, logs, contact records, production configuration and live credentials are excluded. The code is available for inspection; no new software license is asserted.
